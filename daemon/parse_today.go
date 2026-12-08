@@ -2,14 +2,14 @@ package main
 
 import (
 	"encoding/json"
-	"io/ioutil"
 	"log"
+	"os"
 	"time"
 )
 
 func ParseToday() {
 
-	content, err := ioutil.ReadFile("city.json")
+	content, err := os.ReadFile("city.json")
 
 	if err != nil {
 		log.Println(err)
@@ -49,7 +49,7 @@ func ParseToday() {
 		return
 	}
 
-	err = ioutil.WriteFile("today.json", output, 0665)
+	err = os.WriteFile("today.json", output, 0665)
 
 	if err != nil {
 		log.Println(err)

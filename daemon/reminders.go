@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"net/http"
+	"os"
 
 	"github.com/spf13/viper"
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -68,7 +68,7 @@ func getReminders() {
 
 	js, _ := json.Marshal(reminders)
 
-	err = ioutil.WriteFile("reminders.json", js, 0644)
+	err = os.WriteFile("reminders.json", js, 0644)
 
 	if err != nil {
 		panic(err)

@@ -1,10 +1,12 @@
 package main
 
 import (
+	"io"
 	"log"
-	"strings"
-	"io/ioutil"
 	"net/http"
+	"os"
+	"strings"
+
 	"github.com/spf13/viper"
 )
 
@@ -17,7 +19,7 @@ func Download() {
 		return
 	}
 
-	city, err := ioutil.ReadAll(res.Body)
+	city, err := io.ReadAll(res.Body)
 	res.Body.Close()
 
 	if err != nil {
@@ -25,7 +27,7 @@ func Download() {
 		return
 	}
 
-	err = ioutil.WriteFile("city.json", city, 0665)
+	err = os.WriteFile("city.json", city, 0665)
 
 	if err != nil {
 		log.Println(err)

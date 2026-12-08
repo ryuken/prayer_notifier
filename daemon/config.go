@@ -2,8 +2,8 @@ package main
 
 import (
 	"encoding/json"
-	"io/ioutil"
 	"net/http"
+	"os"
 	"strconv"
 )
 
@@ -18,7 +18,7 @@ func configRead(w http.ResponseWriter, r *http.Request) (string, interface{}, er
 
 	var data Data
 
-	content, err := ioutil.ReadFile("config.json")
+	content, err := os.ReadFile("config.json")
 
 	err = json.Unmarshal(content, &data)
 
@@ -54,7 +54,7 @@ func configUpdate(w http.ResponseWriter, r *http.Request) (string, interface{}, 
 		return "json", nil, err
 	}
 
-	err = ioutil.WriteFile("config.json", js, 0644)
+	err = os.WriteFile("config.json", js, 0644)
 	if err != nil {
 		return "json", nil, err
 	}

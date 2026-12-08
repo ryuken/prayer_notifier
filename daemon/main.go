@@ -3,9 +3,9 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	tools "github.com/ryuken/th_tools"
@@ -81,8 +81,10 @@ func program(state overseer.State) {
 
 	//fmt.Println(Today)
 	checkInternetConnection()
+	go pingHealthcheck()
 
 	daemon := cron.New()
+	daemon.AddFunc("@every 5m", pingHealthcheck)
 	daemon.AddFunc("@every 24h", refresh)
 	daemon.AddFunc("@daily", ParseToday)
 	daemon.AddFunc("@every 12h", loadToday)
@@ -127,7 +129,7 @@ func program(state overseer.State) {
 
 func loadToday() {
 
-	content, err := ioutil.ReadFile("today.json")
+	content, err := os.ReadFile("today.json")
 
 	if err != nil {
 		log.Fatal(err)
